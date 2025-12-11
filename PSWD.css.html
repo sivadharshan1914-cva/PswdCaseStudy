@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation Portal 🩸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #222;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .main-title {
+            text-align: center;
+            color: #fff;
+            font-size: 3rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #fefefe;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        /* TOP CARDS */
+        .cards-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            flex: 1 1 280px;
+            max-width: 340px;
+            background: rgba(255,255,255,0.96);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #d32f2f;
+        }
+
+        .card img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 25px;
+            margin-bottom: 10px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+            background: #fff;
+            padding: 8px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        /* PATIENT FORM SECTION */
+        .patient-form-section {
+            background: rgba(255,255,255,0.97);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+            margin-bottom: 30px;
+        }
+
+        .patient-form-section h2 {
+            text-align: center;
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #d32f2f;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d32f2f;
+            box-shadow: 0 0 10px rgba(211,47,47,0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .priority-badge {
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .priority-high { background: #d32f2f; }
+        .priority-critical { background: #b71c1c; }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            padding: 18px 40px;
+            background: linear-gradient(45deg, #d32f2f, #f44336);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(211,47,47,0.4);
+        }
+
+        /* PATIENT TABLE */
+        .table-section {
+            background: rgba(255,255,255,0.97);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+            margin-bottom: 30px;
+        }
+
+        .table-section h2 {
+            text-align: center;
+            color: #d32f2f;
+            margin-bottom: 10px;
+        }
+
+        .table-section p {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .patient-table-wrapper {
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+
+        table.patient-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        table.patient-table th,
+        table.patient-table td {
+            border: 1px solid #ddd;
+            padding: 12px 14px;
+            text-align: center;
+        }
+
+        table.patient-table th {
+            background: #d32f2f;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        table.patient-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        table.patient-table tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        table.patient-table tr:hover {
+            background-color: #ffe0e0;
+            cursor: pointer;
+        }
+
+        /* TOOLTIP */
+        table.patient-table tr {
+            position: relative;
+        }
+
+        table.patient-table tr .tooltip {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            transform: translate(-50%, 10px);
+            width: 300px;
+            background: linear-gradient(135deg, #333, #555);
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-align: left;
+        }
+
+        table.patient-table tr .tooltip::after {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px;
+            border-style: solid;
+            border-color: transparent transparent #333 transparent;
+        }
+
+        table.patient-table tr:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* FOOTER */
+        .footer-link {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .footer-link a {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(255,107,53,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .footer-link a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255,107,53,0.6);
+        }
+
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.2rem; }
+            .cards-row { flex-direction: column; align-items: center; }
+            .card img { width: 100px; height: 100px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-title">Blood Donation Portal 🩸</h1>
+        <p class="subtitle">Register Patient Details - Help Save Lives Today!</p>
+
+        <!-- SERVICE CARDS -->
+        <div class="cards-row">
+            <div class="card">
+                <h2>🏥 Hospital</h2>
+                <img src="https://cdn-icons-png.flaticon.com/512/2478/2478072.png" alt="Hospital">
+                <p>Patient hospital information</p>
+            </div>
+            <div class="card">
+                <h2>🩸 Blood Request</h2>
+                <img src="https://cdn-icons-png.flaticon.com/512/10995/10995113.png" alt="Blood">
+                <p>Register urgent blood needs</p>
+            </div>
+            <div class="card">
+                <h2>🚑 Emergency</h2>
+                <img src="https://cdn-icons-png.flaticon.com/512/1049/1049497.png" alt="Ambulance">
+                <p>Critical patient cases</p>
+            </div>
+        </div>
+
+        <!-- PATIENT REGISTRATION FORM -->
+        <div class="patient-form-section">
+            <h2>📋 Patient Registration Form <span class="priority-badge priority-critical">URGENT</span></h2>
+            <form id="patientForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="patientId">Patient ID *</label>
+                        <input type="text" id="patientId" name="patientId" placeholder="e.g. P005" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientName">Patient Name *</label>
+                        <input type="text" id="patientName" name="patientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientAge">Age *</label>
+                        <input type="number" id="patientAge" name="patientAge" min="1" max="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bloodGroup">Blood Group *</label>
+                        <select id="bloodGroup" name="bloodGroup" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="unitsRequired">Units Required *</label>
+                        <input type="number" id="unitsRequired" name="unitsRequired" min="1" max="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority Level *</label>
+                        <select id="priority" name="priority" required>
+                            <option value="">Select Priority</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="hospitalName">Hospital Name *</label>
+                        <input type="text" id="hospitalName" name="hospitalName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Number *</label>
+                        <input type="tel" id="contactNumber" name="contactNumber" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="diagnosis">Diagnosis / Medical Condition *</label>
+                        <textarea id="diagnosis" name="diagnosis" placeholder="e.g. Accident trauma, Surgery, etc." required></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="timeFrame">Required Within *</label>
+                        <input type="text" id="timeFrame" name="timeFrame" placeholder="e.g. 2 hours, 24 hours, Immediate" required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">🚨 REGISTER PATIENT - SAVE LIFE</button>
+            </form>
+        </div>
+
+        <!-- CURRENT PATIENTS TABLE -->
+        <div class="table-section">
+            <h2>🧾 Current Patient Requests</h2>
+            <p>Hover over rows to see complete patient details</p>
+            <div class="patient-table-wrapper">
+                <table class="patient-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Blood Group</th>
+                            <th>Units</th>
+                            <th>Priority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>P001</td>
+                            <td>SACHIN</td>
+                            <td>B+</td>
+                            <td>2</td>
+                            <td>High</td>
+                            <span class="tooltip">
+                                Age: 32 | Accident Trauma<br>
+                                Hospital: Erode Govt. Hospital<br>
+                                Contact: 98765XXXXX<br>
+                                Required: Within 4 hours
+                            </span>
+                        </tr>
+                        <tr>
+                            <td>P002</td>
+                            <td>SANJAY</td>
+                            <td>O-</td>
+                            <td>3</td>
+                            <td>Critical</td>
+                            <span class="tooltip">
+                                Age: 24 | Emergency C-Section<br>
+                                Hospital: Kongu Medical Centre<br>
+                                Contact: 97890XXXXX<br>
+                                Required: Within 2 hours
+                            </span>
+                        </tr>
+                        <tr>
+                            <td>P003</td>
+                            <td>RIZWAN</td>
+                            <td>A+</td>
+                            <td>1</td>
+                            <td>Medium</td>
+                            <span class="tooltip">
+                                Age: 45 | Cardiac Surgery<br>
+                                Hospital: Erode Heart Centre<br>
+                                Contact: 99442XXXXX<br>
+                                Required: Within 12 hours
+                            </span>
+                        </tr>
+                        <tr>
+                            <td>P004</td>
+                            <td>SRI RAM</td>
+                            <td>AB+</td>
+                            <td>2</td>
+                            <td>High</td>
+                            <span class="tooltip">
+                                Age: 29 | Thalassemia Patient<br>
+                                Hospital: Lions Blood Bank Erode<br>
+                                Contact: 90031XXXXX<br>
+                                Required: Within 24 hours
+                            </span>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer-link">
+            <a href="https://www.lionsbloodbankerode.com" target="_blank">
+                Visit Lions Blood Bank Erode →
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('patientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const patientData = Object.fromEntries(formData);
+            
+            alert(`✅ PATIENT REGISTERED SUCCESSFULLY!\n\n` +
+                  `ID: ${patientData.patientId}\n` +
+                  `Name: ${patientData.patientName}\n` +
+                  `Blood Group: ${patientData.bloodGroup}\n` +
+                  `Priority: ${patientData.priority}\n` +
+                  `Hospital: ${patientData.hospitalName}\n\n` +
+                  `Our team will contact you immediately. 🩸`);
+            
+            this.reset();
+        });
+    </script>
+</body>
+</html>
